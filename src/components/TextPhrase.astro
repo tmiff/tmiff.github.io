@@ -1,0 +1,14 @@
+---
+import { linkPieces } from "../config/text";
+import { siteConfig } from "../config/site";
+
+interface Props {
+  phrase: string;
+}
+
+const pieces = linkPieces(Astro.props.phrase);
+---
+
+{pieces.map((piece, index) => index % 2 === 1
+  ? <a href={siteConfig.filmFreewayUrl} target="_blank" rel="external noopener noreferrer">{piece}</a>
+  : piece)}

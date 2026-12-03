@@ -1,5 +1,6 @@
 ---
 import { BadgeCheck, ClipboardCheck, Eye, FileUp, Radio } from "lucide-astro";
+import TextLines from "./TextLines.astro";
 import type { ContentSection, Locale } from "../types";
 
 interface Props {
@@ -10,8 +11,8 @@ interface Props {
 const { locale, sections } = Astro.props;
 const icons = [FileUp, ClipboardCheck, Eye, BadgeCheck, Radio];
 const dates = locale === "ja"
-  ? ["毎月20日〜翌々月20日", "最終締切後", "翌々月末日通知", "会場開催日まで", "翌月15日 会場で発表"]
-  : ["20th to the 20th two months later", "After the final deadline", "Notice on that month-end", "Before the event day", "Announced at the event on the 15th"];
+  ? ["募集開始", "募集締切後", "ノミネート通知", "会場開催日まで", "会場で発表"]
+  : ["Submissions open", "After submissions close", "Nomination notification", "Before the event day", "Announced at the event"];
 ---
 
 <ol class="process-timeline">
@@ -25,7 +26,7 @@ const dates = locale === "ja"
         <div class="process-timeline__date">{dates[index]}</div>
         <div class="process-timeline__content">
           <h2>{section.title}</h2>
-          {section.body.map((paragraph) => <p>{paragraph}</p>)}
+          {section.body.map((paragraph) => <p><TextLines text={paragraph} /></p>)}
         </div>
       </li>
     );
