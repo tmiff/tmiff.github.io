@@ -1,0 +1,135 @@
+---
+import { ArrowRight, ArrowUpRight } from "lucide-astro";
+import items from "../content/news/items.json";
+import type { Locale } from "../types";
+
+interface NewsItem {
+  id: string;
+  date: string;
+  title: Record<Locale, string>;
+  href: Record<Locale, string>;
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+// Newest first. Entries with the same date keep the order they have in items.json.
+const news = [...(items as NewsItem[])].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const newTab = locale === "ja" ? "（新しいタブで開きます）" : " (opens in a new tab)";
+---
+
+{news.length > 0 && (
+  <section class="band home-news" aria-labelledby="news-title" data-reveal>
+    <div class="container home-news__inner">
+      <h2 id="news-title" class="home-news__heading" lang="en">NEWS</h2>
+      <ul class="home-news__list">
+        {news.map((item) => {
+          const href = item.href[locale];
+          const external = isExternal(href);
+          return (
+            <li>
+              <a
+                class="home-news__link"
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "external noopener noreferrer" : undefined}
+              >
+                <time datetime={item.date}>{item.date.replaceAll("-", ".")}</time>
+                <span class="home-news__title">
+                  {item.title[locale]}
+                  {external && <span class="visually-hidden">{newTab}</span>}
+                </span>
+                {external ? <ArrowUpRight size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  /* One centered bar, 61.8% of the page container, with a small label above its left end. */
+  .home-news__inner {
+    max-width: calc(var(--container) * 0.618);
+  }
+
+  .home-news__heading {
+    margin: 0 0 var(--space-phi-2);
+    color: var(--red);
+    font-family: inherit;
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-align: left;
+  }
+
+  /* The label's right edge meets the bar's left edge. Narrower screens have no room beside the bar,
+     so there the label stays inside it. 0.08em cancels the letter spacing after the last letter. */
+  @media (min-width: 900px) {
+    .home-news__heading {
+      width: max-content;
+      transform: translateX(calc(-100% + 0.08em));
+    }
+  }
+
+  .home-news__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .home-news__list li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home-news__link {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-phi-3);
+    padding: var(--space-phi-3) 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .home-news__link time {
+    color: var(--red);
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .home-news__title {
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .home-news__link :global(svg) {
+    align-self: center;
+    color: var(--muted);
+  }
+
+  .home-news__link:hover .home-news__title,
+  .home-news__link:hover :global(svg) {
+    color: var(--red);
+  }
+
+  @media (max-width: 560px) {
+    .home-news__link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 2px;
+      column-gap: var(--space-phi-2);
+    }
+
+    .home-news__link time {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

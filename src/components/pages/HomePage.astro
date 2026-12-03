@@ -2,6 +2,7 @@
 import { ArrowRight, BadgeCheck, Building2, CalendarClock, Check, ClipboardCheck, Eye, Film, MonitorPlay } from "lucide-astro";
 import EditorialImage from "../EditorialImage.astro";
 import HomeHero from "../HomeHero.astro";
+import HomeNews from "../HomeNews.astro";
 import { getPageContent, getSection } from "../../config/content";
 import { getImageSlot } from "../../config/images";
 import { pagePath } from "../../config/paths";
@@ -22,6 +23,8 @@ const steps = [Film, ClipboardCheck, Eye, BadgeCheck];
 
 <BaseLayout locale={locale} pageKey="home" title={content.seoTitle} description={content.intro}>
   <HomeHero locale={locale} />
+
+  <HomeNews locale={locale} />
 
   <section class="band band--light" aria-labelledby="cycle-title" data-reveal>
     <div class="container home-production-split">
