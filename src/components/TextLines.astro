@@ -1,0 +1,22 @@
+---
+import TextPhrase from "./TextPhrase.astro";
+import { textLines } from "../config/text";
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const lines = textLines(text);
+// English needs a space where a line ends, or the words on both sides join when the text is read by a machine.
+const isLatin = (char?: string) => /^[\x21-\x7e]$/.test(char ?? "");
+const gapBefore = (index: number) => isLatin(lines[index - 1]?.at(-1)?.at(-1)) && isLatin(lines[index][0]?.[0]) ? " " : "";
+---
+
+{lines.map((phrases, index) => <Fragment>{index > 0 && <Fragment>{gapBefore(index)}<br /></Fragment>}{phrases.length === 1 ? <TextPhrase phrase={phrases[0]} /> : phrases.map((phrase) => <Fragment>{phrase.startsWith(" ") && " "}<span class="text-phrase"><TextPhrase phrase={phrase.trim()} /></span></Fragment>)}</Fragment>)}
+
+<style>
+  .text-phrase {
+    display: inline-block;
+  }
+</style>

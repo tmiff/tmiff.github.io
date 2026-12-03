@@ -68,14 +68,13 @@ if (schedule.maxFinalistsPerDivision !== 5) errors.push("Maximum finalists per d
 if (schedule.timezone !== "Asia/Tokyo") errors.push("Operational timezone must be Asia/Tokyo.");
 if (schedule.deadlineTimeAuthority !== "FilmFreeway") errors.push("Deadline times must defer to FilmFreeway.");
 const expectedSubmissionCycle = [
-  { id: "opening", monthOffset: 0, day: 20 },
-  { id: "regular-deadline", monthOffset: 1, day: "last-day" },
-  { id: "final-deadline", monthOffset: 2, day: 20 },
-  { id: "nomination-notification", monthOffset: 2, day: "last-day" },
-  { id: "award-results", monthOffset: 3, day: 15 }
+  { id: "opening", date: "2026-11-16" },
+  { id: "submission-deadline", date: "2026-12-11" },
+  { id: "nomination-notification", date: "2026-12-14" },
+  { id: "award-results", date: "2026-12-19" }
 ];
 if (JSON.stringify(schedule.submissionCycle) !== JSON.stringify(expectedSubmissionCycle)) {
-  errors.push("Public submission cycle differs from the approved recurring schedule.");
+  errors.push("Public submission cycle differs from the approved 2nd edition schedule.");
 }
 if (JSON.stringify(awards.divisions.map((item) => item.id)) !== JSON.stringify(["short", "feature", "documentary-pv"])) errors.push("Award divisions must be short, feature and documentary-pv in that order.");
 if (awards.categories.length !== 12) errors.push("There must be exactly twelve configured award categories.");
@@ -138,14 +137,14 @@ for (const award of awards.categories) {
   }
 }
 
-requireTokens(section(en.submit, "deadlines"), ["20th", "last day", "second following month", "15th", "FilmFreeway"], "en.submit.deadlines");
-requireTokens(section(ja.submit, "deadlines"), ["毎月20日", "末日", "翌々月20日", "15日", "FilmFreeway"], "ja.submit.deadlines");
+requireTokens(section(en.submit, "deadlines"), ["November 16", "December 11", "December 14", "December 19", "FilmFreeway"], "en.submit.deadlines");
+requireTokens(section(ja.submit, "deadlines"), ["11月16日", "12月11日", "12月14日", "12月19日", "FilmFreeway"], "ja.submit.deadlines");
 requireTokens(section(en.rules, "duration"), ["30:00", "30:01"], "en.rules.duration");
 requireTokens(section(ja.rules, "duration"), ["30分00秒", "30分01秒"], "ja.rules.duration");
-requireTokens(section(en.home, "monthly-cycle"), ["20th", "last day", "15th"], "en.home.monthly-cycle");
-requireTokens(section(ja.home, "monthly-cycle"), ["毎月20日", "末日", "15日"], "ja.home.monthly-cycle");
-requireTokens(section(en.faq, "result"), ["last day", "15th"], "en.faq.result");
-requireTokens(section(ja.faq, "result"), ["末日", "15日"], "ja.faq.result");
+requireTokens(section(en.home, "monthly-cycle"), ["November 16", "December 11", "December 14", "December 19"], "en.home.monthly-cycle");
+requireTokens(section(ja.home, "monthly-cycle"), ["11月16日", "12月11日", "12月14日", "12月19日"], "ja.home.monthly-cycle");
+requireTokens(section(en.faq, "result"), ["in-person event", "FilmFreeway"], "en.faq.result");
+requireTokens(section(ja.faq, "result"), ["会場開催", "FilmFreeway"], "ja.faq.result");
 forbidPublicTokens(en, ["pre-release", "preview mode", "FilmFreeway CSV", "approval record", "audit record", "private operations system", "not configured", "dual approval", "35:00", "35:01", "35 minutes", "12:00 JST", "zero eligible submissions", "21st of the previous month", "USD 40 per entry", "23:59 JST"], "English public content");
 forbidPublicTokens(ja, ["公開前", "プレビュー", "CSV", "承認記録", "監査記録", "運営システム", "連携は未設定", "2名承認", "35分", "月末12:00", "対象作品が0本", "前月21日", "1作品あたり40米ドル", "20日23:59"], "Japanese public content");
 

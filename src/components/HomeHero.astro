@@ -1,5 +1,6 @@
 ---
 import { CalendarDays } from "lucide-astro";
+import TextLines from "./TextLines.astro";
 import { getImageSlot } from "../config/images";
 import { pagePath } from "../config/paths";
 import { festivalName, siteConfig } from "../config/site";
@@ -12,7 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const slot = getImageSlot("home-hero");
 const generated = slot.rightsStatus !== "pending-generation";
-const dateLabel = locale === "ja" ? "毎月20日 募集開始" : "Submissions open on the 20th each month";
+const dateLabel = locale === "ja" ? "第2回：応募締切 12月11日／<wbr>開催 12月19日（土）" : "2nd edition:<wbr> submissions close December 11 /<wbr> event on Saturday, December 19";
 const hasSubmitUrl = Boolean(siteConfig.filmFreewayUrl);
 const submissionsOpen = siteConfig.releasePhase === "submissions-open" && hasSubmitUrl;
 const display = slot.display;
@@ -61,7 +62,7 @@ const heroStyle = [
     </div>
     <div class="home-hero__meta">
       <CalendarDays size={20} aria-hidden="true" />
-      <span>{dateLabel}</span>
+      <span><TextLines text={dateLabel} /></span>
       {!generated && <span class="home-hero__slot">{slot.width} × {slot.height} / {slot.ratio}</span>}
     </div>
   </div>

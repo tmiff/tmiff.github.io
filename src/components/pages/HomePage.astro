@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, Building2, CalendarClock, Check, ClipboardCheck
 import EditorialImage from "../EditorialImage.astro";
 import HomeHero from "../HomeHero.astro";
 import HomeNews from "../HomeNews.astro";
+import TextLines from "../TextLines.astro";
 import { getPageContent, getSection } from "../../config/content";
 import { getImageSlot } from "../../config/images";
 import { pagePath } from "../../config/paths";
@@ -33,7 +34,7 @@ const steps = [Film, ClipboardCheck, Eye, BadgeCheck];
       </div>
       <div class="home-production-split__copy">
         <h2 id="cycle-title">{cycle.title}</h2>
-        <p>{cycle.body[0]}</p>
+        <p><TextLines text={cycle.body[0]} /></p>
       </div>
     </div>
     <div class="container step-grid">
@@ -117,7 +118,6 @@ const steps = [Film, ClipboardCheck, Eye, BadgeCheck];
           <div class="format-grid__media"><EditorialImage id="home-online-experience" locale={locale} variant="split" /></div>
           <div class="format-grid__shade" aria-hidden="true"></div>
           <div class="format-grid__copy format-grid__copy--light">
-            <span class="format-grid__number" aria-hidden="true">01</span>
             <MonitorPlay size={28} aria-hidden="true" />
             <p class="eyebrow eyebrow--light">Online</p>
             <h2>{online.title}</h2>
@@ -128,11 +128,10 @@ const steps = [Film, ClipboardCheck, Eye, BadgeCheck];
           <div class="format-grid__media"><EditorialImage id="home-in-person" locale={locale} variant="split" /></div>
           <div class="format-grid__shade" aria-hidden="true"></div>
           <div class="format-grid__copy format-grid__copy--light">
-            <span class="format-grid__number" aria-hidden="true">02</span>
             <Building2 size={28} aria-hidden="true" />
             <p class="eyebrow eyebrow--light">In Person</p>
             <h2>{inPerson.title}</h2>
-            <p>{inPerson.body[0]}</p>
+            <p><TextLines text={inPerson.body[0]} /></p>
           </div>
         </article>
       </div>
@@ -140,7 +139,7 @@ const steps = [Film, ClipboardCheck, Eye, BadgeCheck];
         <CalendarClock size={26} aria-hidden="true" />
         <div>
           <h2>{locale === "ja" ? "応募前に確認" : "Before Submitting"}</h2>
-          <p class="final-cta__description">{locale === "ja" ? "規約と月次締切の確認は右側の応募案内から" : "Review the rules and monthly deadline through the submission guide on the right."}</p>
+          <p class="final-cta__description"><TextLines text={locale === "ja" ? "規約と応募締切の確認は<wbr>右側の応募案内から" : "Review the rules<wbr> and submission deadline\nthrough the submission guide<wbr> on the right."} /></p>
         </div>
         <a class="button" href={pagePath(locale, "submit")}>{locale === "ja" ? "応募案内" : "Submission Guide"}<ArrowRight size={18} aria-hidden="true" /></a>
       </div>

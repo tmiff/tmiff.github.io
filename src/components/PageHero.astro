@@ -1,4 +1,5 @@
 ---
+import TextLines from "./TextLines.astro";
 import { getImageSlot } from "../config/images";
 
 interface Props {
@@ -31,6 +32,6 @@ const imageStyle = slot
   {imageSlotId && <div class="page-hero__overlay" aria-hidden="true"></div>}
   <div class="container page-hero__inner">
     <h1 class="page-hero__label">{heading}</h1>
-    <p class="page-hero__lead">{intro}</p>
+    <p class="page-hero__lead"><TextLines text={intro} /></p>
   </div>
 </header>

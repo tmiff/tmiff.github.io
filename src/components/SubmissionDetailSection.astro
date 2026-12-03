@@ -1,6 +1,7 @@
 ---
 import MonthlySubmissionSchedule from "./MonthlySubmissionSchedule.astro";
 import SubmissionFeeTable from "./SubmissionFeeTable.astro";
+import TextLines from "./TextLines.astro";
 import type { ContentSection, Locale } from "../types";
 
 interface Props {
@@ -17,7 +18,7 @@ const { locale, section, detail } = Astro.props;
     <h2>{section.title}</h2>
   </div>
   <div class="content-section__body">
-    {section.body.map((paragraph) => <p>{paragraph}</p>)}
+    {section.body.map((paragraph) => <p><TextLines text={paragraph} /></p>)}
     {detail === "fees" ? <SubmissionFeeTable locale={locale} /> : <MonthlySubmissionSchedule locale={locale} />}
   </div>
 </section>

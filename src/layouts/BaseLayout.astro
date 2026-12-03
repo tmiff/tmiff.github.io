@@ -3,6 +3,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { alternateLocalePath, pagePath } from "../config/paths";
 import { festivalName, siteConfig } from "../config/site";
+import { plainText } from "../config/text";
 import "../styles/global.css";
 import type { Locale, PageKey } from "../types";
 
@@ -25,7 +26,7 @@ const alternate = new URL(alternateLocalePath(locale, pageKey), Astro.site || "h
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={description} />
+    <meta name="description" content={plainText(description, locale)} />
     <meta name="theme-color" content="#F7F6F2" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

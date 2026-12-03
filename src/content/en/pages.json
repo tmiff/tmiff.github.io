@@ -3,17 +3,17 @@
     "seoTitle": "Monthly Film Awards in Tokyo",
     "eyebrow": "Monthly independent film awards",
     "title": "Introducing new voices in independent film, every month.",
-    "intro": "Short and feature films are considered against the published eligibility and evaluation criteria before results are announced at the in-person event on the 15th of each month.",
+    "intro": "Short and feature films are considered against the published eligibility and evaluation criteria before results are announced at the in-person event on Saturday, December 19.",
     "sections": [
       {
         "id": "monthly-cycle",
         "title": "One cycle every month",
         "body": [
-          "Submissions open on the 20th of every month. The regular deadline is the last day of the following month, and the final deadline is the 20th of the second following month. Nominees are notified on the last day of that month, and award results are announced at the in-person event on the 15th of the next month."
+          "Submissions for the 2nd edition<wbr> open on November 16<wbr> and close on December 11.\nNominees are notified<wbr> on December 14,\nand award results<wbr> are announced<wbr> at the in-person event<wbr> on Saturday, December 19."
         ],
         "items": [
           "Opening Date",
-          "Regular and Final Deadlines",
+          "Submission Deadline",
           "Nomination Notification",
           "Award Results Announcement"
         ]
@@ -62,7 +62,7 @@
         "id": "in-person-program",
         "title": "In-person programme",
         "body": [
-          "The in-person event is held on the 15th of each month at SIM STUDIO Odaiba plus+ E STUDIO (3F Marusada Ariake Bldg., 2-14-4 Shinonome, Koto-ku, Tokyo 135-0062, Japan), where award results are announced."
+          "The in-person event<wbr> will be held\nat SIM STUDIO<wbr> Odaiba plus+ E STUDIO\n(3F Marusada<wbr> Ariake Bldg.,\n2-14-4 Shinonome,<wbr> Koto-ku,\nTokyo 135-0062, Japan),\nwhere award results<wbr> will be announced."
         ],
         "items": []
       }
@@ -72,7 +72,7 @@
     "seoTitle": "About",
     "eyebrow": "About the program",
     "title": "Introducing new independent filmmaking talent to the world every month.",
-    "intro": "Based in Tokyo, this monthly film competition is open to emerging and established filmmakers worldwide. The event is held in person on the 15th of each month.",
+    "intro": "Based in Tokyo,<wbr> this monthly film competition<wbr> is open to emerging<wbr> and established<wbr> filmmakers worldwide.",
     "sections": [
       {
         "id": "purpose",
@@ -142,9 +142,11 @@
       },
       {
         "id": "deadlines",
-        "title": "Monthly deadline",
+        "title": "2nd edition schedule",
         "body": [
-          "Submissions open on the 20th of every month. The regular deadline is the last day of the following month, and the final deadline is the 20th of the second following month. Nominees are notified on the last day of that month, and award results are announced at the in-person event on the 15th of the next month. Deadline times follow the times displayed by FilmFreeway on the submission page."
+          "Submissions for the 2nd edition<wbr> open on November 16<wbr> and close on December 11.",
+          "Nominees are notified<wbr> on December 14,\nand award results<wbr> are announced<wbr> at the in-person event<wbr> on Saturday, December 19.",
+          "The deadline time follows<wbr> the time displayed by FilmFreeway<wbr> on the submission page."
         ],
         "items": []
       }
@@ -244,7 +246,7 @@
       "id": "human-review",
       "title": "3. Finalist selection",
       "body": [
-        "Award candidates are selected from each division, notified of their nomination on the last day of the final-deadline month, and advanced to the final round."
+        "Award candidates are selected<wbr> from each division,\nnotified of their nomination,<wbr> and advanced to the final round."
         ],
         "items": []
       },
@@ -260,7 +262,7 @@
       "id": "announcement",
       "title": "5. Publication and notification",
       "body": [
-        "Results are announced at the in-person event on the 15th of the month after the final deadline, with certificates and laurels provided to winners."
+        "Results are announced<wbr> at the in-person event,\nwith certificates and laurels<wbr> provided to winners."
         ],
         "items": []
       }
@@ -329,13 +331,13 @@
     "seoTitle": "FAQ",
     "eyebrow": "Frequently asked questions",
     "title": "Answers about submission, review, and results.",
-    "intro": "Information about eligibility, selection, award results, and certificates.",
+    "intro": "Information about eligibility, selection,<wbr> award results, and refunds.",
     "sections": [
       {
         "id": "online-only",
         "title": "Is this an in-person festival?",
         "body": [
-          "Yes. The festival is held in person on the 15th of each month at SIM STUDIO Odaiba plus+ E STUDIO (3F Marusada Ariake Bldg., 2-14-4 Shinonome, Koto-ku, Tokyo), where award results are announced."
+          "Yes. The festival is held in person,\nand award results are announced<wbr> at the venue.\nFor the venue, date, and other details,<wbr> please see our<wbr> [submission page on FilmFreeway](filmfreeway)."
         ],
         "items": []
       },
@@ -367,15 +369,7 @@
         "id": "result",
         "title": "When are nominations and award results announced?",
         "body": [
-          "Nominees are notified on the last day of the final-deadline month, and award results are announced at the in-person event on the 15th of the following month."
-        ],
-        "items": []
-      },
-      {
-        "id": "certificates",
-        "title": "How are certificates verified?",
-        "body": [
-          "Use the unique certificate identifier on the verification page. The public record does not expose private submission data."
+          "Nominees are notified<wbr> after submissions close<wbr> and before the event day.\nAward results are announced<wbr> on the day of the in-person event.\nFor the dates of each edition,<wbr> please see our<wbr> [submission page on FilmFreeway](filmfreeway)."
         ],
         "items": []
       },

@@ -1,6 +1,7 @@
 ---
 import PageHero from "./PageHero.astro";
 import SectionBlock from "./SectionBlock.astro";
+import TextLines from "./TextLines.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { navigationLabels } from "../config/paths";
 import type { Locale, PageContent, PageKey } from "../types";
@@ -24,7 +25,7 @@ const heroLabel = navigationLabels[locale][pageKey] ?? content.eyebrow;
     {faq ? content.sections.map((section) => (
       <details class="faq-item" id={section.id}>
         <summary>{section.title}</summary>
-        <div>{section.body.map((paragraph) => <p>{paragraph}</p>)}</div>
+        <div>{section.body.map((paragraph) => <p><TextLines text={paragraph} /></p>)}</div>
       </details>
     )) : content.sections.map((section, index) => <SectionBlock section={section} index={index} />)}
   </div>
