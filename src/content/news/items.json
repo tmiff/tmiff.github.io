@@ -1,0 +1,38 @@
+[
+  {
+    "id": "2026-12-second-edition-attend",
+    "date": "2026-12-01",
+    "title": {
+      "en": "2nd TMIFF on Saturday, December 19: registration to attend is now open",
+      "ja": "第2回TMIFFを12月19日（土）に開催します（来場申込受付中）"
+    },
+    "href": {
+      "en": "https://forms.gle/6qzdeNZQcHHXuiVZ6",
+      "ja": "https://forms.gle/6qzdeNZQcHHXuiVZ6"
+    }
+  },
+  {
+    "id": "2026-12-second-edition-submissions",
+    "date": "2026-12-01",
+    "title": {
+      "en": "2nd edition submissions are open on FilmFreeway until December 11",
+      "ja": "第2回の作品募集を FilmFreeway で受け付けています（応募締切：12月11日）"
+    },
+    "href": {
+      "en": "https://filmfreeway.com/TheMonthlyInternationalFiilmFestival",
+      "ja": "https://filmfreeway.com/TheMonthlyInternationalFiilmFestival"
+    }
+  },
+  {
+    "id": "2026-11-first-edition-results",
+    "date": "2026-11-15",
+    "title": {
+      "en": "The award results of the 1st edition have been announced",
+      "ja": "第1回の受賞結果を発表しました"
+    },
+    "href": {
+      "en": "/winners/2026-11/",
+      "ja": "/ja/winners/2026-11/"
+    }
+  }
+]
