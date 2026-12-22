@@ -28,5 +28,45 @@
     "src": "/images/winners/2026-11/toshie-the-nihilist.png",
     "width": 289,
     "height": 55
+  },
+  "2026-12:Dear Hero": {
+    "src": "/images/winners/2026-12/dear-hero.png",
+    "width": 162,
+    "height": 55
+  },
+  "2026-12:recipient:Kohsuke Takai": {
+    "src": "/images/winners/2026-12/recipient-kohsuke-takai.png",
+    "width": 255,
+    "height": 55
+  },
+  "2026-12:recipient:Kota Yokoyama": {
+    "src": "/images/winners/2026-12/recipient-kota-yokoyama.png",
+    "width": 276,
+    "height": 55
+  },
+  "2026-12:My boyfriend, a mannequin": {
+    "src": "/images/winners/2026-12/my-boyfriend-a-mannequin.png",
+    "width": 428,
+    "height": 55
+  },
+  "2026-12:recipient:Anastasiya Panova": {
+    "src": "/images/winners/2026-12/recipient-anastasiya-panova.png",
+    "width": 312,
+    "height": 55
+  },
+  "2026-12:堪忍愚3": {
+    "src": "/images/winners/2026-12/cunning3.png",
+    "width": 384,
+    "height": 55
+  },
+  "2026-12:On Silent": {
+    "src": "/images/winners/2026-12/on-silent.png",
+    "width": 148,
+    "height": 55
+  },
+  "2026-12:Ti leggo il futuro": {
+    "src": "/images/winners/2026-12/ti-leggo-il-futuro.png",
+    "width": 267,
+    "height": 55
   }
 }
