@@ -19,26 +19,45 @@ const categoryMap = new Map(awards.categories.map((item) => [item.id, item[local
 // Results are listed in the order recorded for the cycle, which is the order the festival announces
 // them: the category winners first, then the Honorable Mentions.
 const results = cycle.awards || [];
-// Film titles are set as images in the certificate typeface; see scripts/generate-winner-title-images.mjs.
-const titleImageFor = (filmTitle: string) =>
-  (titleImages as Record<string, { src: string; width: number; height: number }>)[`${cycle.cycleId}:${filmTitle}`];
+// A film given several awards in a row is shown once: its first award leads, and the others are listed
+// under the title with the person each went to. An Honorable Mention always stands on its own.
+const resultGroups = results.reduce<Array<typeof results>>((groups, award) => {
+  const previous = groups.at(-1)?.[0];
+  const isWinner = (item: (typeof results)[number]) => (item.tier ?? "winner") === "winner";
+  if (previous && isWinner(previous) && isWinner(award) && previous.filmTitle === award.filmTitle) groups.at(-1)?.push(award);
+  else groups.push([award]);
+  return groups;
+}, []);
+const awardNameFor = (award: (typeof results)[number]) => award.awardName?.[locale] ?? categoryMap.get(award.categoryId ?? "");
+// Film titles, and the names of people given an award, are set as images in the certificate typeface;
+// see scripts/generate-winner-title-images.mjs.
+const titleImageFor = (key: string) =>
+  (titleImages as Record<string, { src: string; width: number; height: number }>)[`${cycle.cycleId}:${key}`];
+const nameImageFor = (award: (typeof results)[number]) => (award.recipientFirst ? titleImageFor(`recipient:${award.recipientName}`) : undefined);
 const unawarded = cycle.noAwards || [];
-const opening = cycle.openingScreening;
-const openingImage = opening ? titleImageFor(opening.filmTitle) : undefined;
+// Films screened at the event without being in competition: the opening screening, then the special
+// screenings in the order they were shown.
 const openingLabel = locale === "ja" ? "オープニング上映" : "Opening Screening";
+const specialLabel = locale === "ja" ? "特別上映" : "Special Screening";
+const screenings = [
+  ...(cycle.openingScreening ? [{ label: openingLabel, displayTitle: undefined, ...cycle.openingScreening }] : []),
+  ...(cycle.specialScreenings || []).map((film) => ({ label: specialLabel, displayTitle: undefined, ...film }))
+].map((film) => ({ ...film, titleImage: titleImageFor(film.filmTitle) }));
 // On a narrow screen every title shrinks by the same ratio, set by the widest title on the page, so
 // all titles keep one letter size.
-const titleWidths = [...results.map((award) => titleImageFor(award.filmTitle)), openingImage].flatMap((image) => (image ? [image.width] : []));
+const allTitleImages = [...results.flatMap((award) => [titleImageFor(award.filmTitle), nameImageFor(award)]), ...screenings.map((film) => film.titleImage)];
+const titleWidths = allTitleImages.flatMap((image) => (image ? [image.width] : []));
 const titleMax = Math.max(1, ...titleWidths);
 // Every title image shares one height (from the font's ascent to its descent).
-const titleHeight = Math.max(1, ...[...results.map((award) => titleImageFor(award.filmTitle)), openingImage].flatMap((image) => (image ? [image.height] : [])));
+const titleHeight = Math.max(1, ...allTitleImages.flatMap((image) => (image ? [image.height] : [])));
 
 // A winner is shown by its award name; an Honorable Mention is not given in a category.
 const honorableMentionLabel = locale === "ja" ? "佳作" : "Honorable Mention";
 // Credits read in English in both languages, as on the certificates.
 const creditLabel = {
   director: "Directed by ",
-  writer: "Written by "
+  writer: "Written by ",
+  actor: "Starring "
 };
 const noAwardLabel = locale === "ja" ? "該当なし" : "No Award";
 const separator = locale === "ja" ? "／" : ", ";
@@ -56,49 +75,90 @@ const noAwardSentence = (count: number) =>
   </header>
   <section class="band band--ink results-band">
     <div class="container results" style={`--title-max: ${titleMax}; --title-base-h: ${titleHeight}`}>
-      {opening && (
+      {screenings.length > 0 && (
         <div class="opening-screening">
-          <div class:list={["result-row", { "result-row--text": !opening.still }]}>
-            <div class="result-row__award">
-              <p class="result-row__category">{openingLabel}</p>
-            </div>
-            {opening.still && (
-              <div class="result-row__visual">
-                <img src={opening.still.src} alt={opening.still.alt[locale]} width={opening.still.width} height={opening.still.height} style={`--ratio: ${opening.still.width} / ${opening.still.height}`} decoding="async" />
-              </div>
-            )}
-            <div class="result-row__work">
-              <h2 class="result-row__film">
-                {openingImage ? (
-                  <img src={openingImage.src} alt={opening.filmTitle} width={openingImage.width} height={openingImage.height} style={`--title-w: ${openingImage.width}`} />
-                ) : opening.filmTitle}
-              </h2>
-              <p class="result-row__credit">{creditLabel.director}{opening.directorName}</p>
-            </div>
-          </div>
-        </div>
-      )}
-      <ol class="result-list">
-        {results.map((award) => {
-          const tier = award.tier ?? "winner";
-          const titleImage = titleImageFor(award.filmTitle);
-          return (
-            <li class:list={["result-row", `result-row--${tier}`, { "result-row--text": !award.still }]}>
+          {screenings.map((film, index) => (
+            <div class:list={["result-row", { "result-row--text": !film.still }]}>
               <div class="result-row__award">
-                <p class="result-row__category">{tier === "honorable-mention" ? honorableMentionLabel : categoryMap.get(award.categoryId ?? "")}</p>
+                <p class="result-row__category">{film.label}</p>
               </div>
-              {award.still && (
+              {film.still && (
                 <div class="result-row__visual">
-                  <img src={award.still.src} alt={award.still.alt[locale]} width={award.still.width} height={award.still.height} style={`--ratio: ${award.still.width} / ${award.still.height}`} loading="lazy" decoding="async" />
+                  <img src={film.still.src} alt={film.still.alt[locale]} width={film.still.width} height={film.still.height} style={`--ratio: ${film.still.width} / ${film.still.height}`} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
                 </div>
               )}
               <div class="result-row__work">
                 <h2 class="result-row__film">
-                  {titleImage ? (
-                    <img src={titleImage.src} alt={award.displayTitle || award.filmTitle} width={titleImage.width} height={titleImage.height} style={`--title-w: ${titleImage.width}`} />
-                  ) : (award.displayTitle || award.filmTitle)}
+                  {film.titleImage ? (
+                    <img src={film.titleImage.src} alt={film.displayTitle || film.filmTitle} width={film.titleImage.width} height={film.titleImage.height} style={`--title-w: ${film.titleImage.width}`} />
+                  ) : (film.displayTitle || film.filmTitle)}
                 </h2>
-                <p class="result-row__credit">{creditLabel[award.recipientCredit]}{award.recipientName}</p>
+                <p class="result-row__credit">{creditLabel.director}{film.directorName}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <ol class="result-list">
+        {resultGroups.map(([award, ...furtherAwards]) => {
+          const tier = award.tier ?? "winner";
+          const title = award.displayTitle || award.filmTitle;
+          const titleImage = titleImageFor(award.filmTitle);
+          const nameImage = nameImageFor(award);
+          const still = award.still;
+          // Under a person's name, the film's director is credited only when that is someone else.
+          const credit = award.recipientFirst
+            ? award.directorName && `${creditLabel.director}${award.directorName}`
+            : `${creditLabel[award.recipientCredit]}${award.recipientName}`;
+          return (
+            <li class:list={["result-row", `result-row--${tier}`, { "result-row--text": !still }]}>
+              <div class="result-row__award">
+                <p class="result-row__category">{tier === "honorable-mention" ? honorableMentionLabel : awardNameFor(award)}</p>
+              </div>
+              {still && (
+                <div class="result-row__visual">
+                  <img src={still.src} alt={still.alt[locale]} width={still.width} height={still.height} style={`--ratio: ${still.width} / ${still.height}`} loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="result-row__work">
+                {award.recipientFirst && (
+                  <h2 class="result-row__film">
+                    {nameImage ? (
+                      <img src={nameImage.src} alt={award.recipientName} width={nameImage.width} height={nameImage.height} style={`--title-w: ${nameImage.width}`} />
+                    ) : award.recipientName}
+                  </h2>
+                )}
+                {award.recipientFirst ? (
+                  <p class="result-row__film result-row__film--sub">
+                    {titleImage ? (
+                      <img src={titleImage.src} alt={title} width={titleImage.width} height={titleImage.height} style={`--title-w: ${titleImage.width}`} />
+                    ) : title}
+                  </p>
+                ) : (
+                  <h2 class="result-row__film">
+                    {titleImage ? (
+                      <img src={titleImage.src} alt={title} width={titleImage.width} height={titleImage.height} style={`--title-w: ${titleImage.width}`} />
+                    ) : title}
+                  </h2>
+                )}
+                {credit && <p class="result-row__credit">{credit}</p>}
+                {furtherAwards.length > 0 && (
+                  <dl class="result-row__further">
+                    {furtherAwards.map((item) => {
+                      const image = nameImageFor(item);
+                      return (
+                        <div>
+                          <dt>{awardNameFor(item)}</dt>
+                          <dd>
+                            {image ? (
+                              <img src={image.src} alt={item.recipientName} width={image.width} height={image.height} style={`--title-w: ${image.width}`} />
+                            ) : item.recipientName}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                )}
                 {award.certificateId && (
                   <a class="text-link" href={`${pagePath(locale, "verify")}?id=${encodeURIComponent(award.certificateId)}`}><ShieldCheck size={17} />{award.certificateId}</a>
                 )}
@@ -166,6 +226,15 @@ const noAwardSentence = (count: number) =>
   /* Titles are shown at --title-scale times their image size where there is room. When the title column is
      narrower than the widest title, every title shrinks by the same ratio so the letters stay one size. */
   .result-row__film img { display: block; width: min(calc(var(--title-w) * var(--title-scale) * 1px), calc(var(--title-w) / var(--title-max) * (100cqi - var(--image-col)))); max-width: 100%; height: auto; }
+  /* An award given to a person leads with the name; the film title follows at 0.618 of its size. */
+  .result-row .result-row__film--sub { margin-top: 0; }
+  .result-row__film--sub img { width: min(calc(var(--title-w) * var(--title-scale) * .618px), calc(var(--title-w) / var(--title-max) * .618 * (100cqi - var(--image-col)))); }
+  /* Further awards for the same film: the award name, then the person, one award to a line. */
+  .result-row__further { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-phi-1) var(--space-phi-3); margin: var(--space-phi-3) 0 0; }
+  .result-row__further > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  .result-row__further dt { color: var(--white); font-size: clamp(18px, 1.5vw, 21px); font-weight: 400; line-height: 1.25; }
+  .result-row__further dd { margin: 0; }
+  .result-row__further dd img { display: block; width: calc(var(--title-w) * var(--title-scale) * .75px); max-width: 100%; height: auto; }
   /* The title image already leaves room below its letters, so the credit follows it with no extra gap. */
   .result-row__credit { margin-top: 0 !important; color: rgb(255 255 255 / 72%); }
   .result-row__work .text-link { margin-top: var(--space-phi-2); }
@@ -173,9 +242,13 @@ const noAwardSentence = (count: number) =>
   .no-award-notice .eyebrow { margin: 0; }
   .no-award-notice strong { font-size: var(--text-body); }
   .no-award-notice span { color: var(--muted); }
-  /* The opening screening opened the event, so it comes first; it is not an award, so it sits apart
+  /* The opening and special screenings came first at the event; they are not awards, so they sit apart
      from the results. */
-  .opening-screening { margin-bottom: var(--space-phi-5); border-top: 1px solid rgb(255 255 255 / 20%); }
+  .opening-screening { border-top: 1px solid rgb(255 255 255 / 20%); }
+  /* One line parts the screenings from the results, with the same wider space above and below it. */
+  .opening-screening > .result-row:last-child { padding-bottom: var(--space-phi-5); }
+  .opening-screening + .result-list { border-top: 0; }
+  .opening-screening + .result-list > .result-row:first-child { padding-top: var(--space-phi-5); }
   /* On a phone everything stacks: award, image, title, credit. */
   @media (max-width: 560px) {
     .results { --title-h: min(calc(var(--title-base-h) * var(--title-scale) * 1px), calc(var(--title-base-h) / var(--title-max) * 100cqi)); }
@@ -183,5 +256,9 @@ const noAwardSentence = (count: number) =>
     .result-row__visual, .result-row__work { grid-column: 1; grid-row: auto; }
     .result-row__visual img { width: min(100%, calc(360px * var(--ratio))); }
     .result-row__film img { width: min(calc(var(--title-w) * var(--title-scale) * 1px), calc(var(--title-w) / var(--title-max) * 100cqi)); }
+    .result-row__film--sub img { width: min(calc(var(--title-w) * var(--title-scale) * .618px), calc(var(--title-w) / var(--title-max) * 61.8cqi)); }
+    .result-row__further dd img { width: min(calc(var(--title-w) * var(--title-scale) * .75px), calc(var(--title-w) / var(--title-max) * 75cqi)); }
+    .opening-screening > .result-row:last-child { padding-bottom: var(--space-phi-4); }
+    .opening-screening + .result-list > .result-row:first-child { padding-top: var(--space-phi-4); }
   }
 </style>

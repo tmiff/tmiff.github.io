@@ -219,7 +219,7 @@ async function checkStill(still, label) {
     }
   }
 }
-const validCredits = new Set(["director", "writer"]);
+const validCredits = new Set(["director", "writer", "actor"]);
 // A published cycle lists only the awards that were given. Categories without a winner are not
 // required to appear; when they do appear under noAwards, they must not contradict a winner.
 for (const cycle of winners) {
@@ -239,6 +239,7 @@ for (const cycle of winners) {
         errors.push(`Award category ${award.categoryId} does not apply to division ${award.divisionId}.`);
       }
     }
+    if (award.awardName !== undefined && (!award.awardName.en || !award.awardName.ja)) errors.push(`Award name requires English and Japanese: ${label}`);
     if (!validTiers.has(tier)) errors.push(`Unknown award tier in ${label}: ${tier}`);
     if (!validCredits.has(award.recipientCredit)) errors.push(`Unknown recipient credit in ${label}: ${award.recipientCredit}`);
     // Only one winner per category and division; Honorable Mentions may sit beside a winner.
@@ -252,6 +253,12 @@ for (const cycle of winners) {
     const titleImage = winnerTitleImages[`${cycle.cycleId}:${award.filmTitle}`];
     if (!titleImage) errors.push(`Missing title image for ${label}; run npm run generate:winner-titles.`);
     else if (!fs.existsSync(path.join(root, "public", titleImage.src))) errors.push(`Title image file not found for ${label}: ${titleImage.src}`);
+    if (award.recipientFirst) {
+      const nameImage = winnerTitleImages[`${cycle.cycleId}:recipient:${award.recipientName}`];
+      if (!nameImage) errors.push(`Missing name image for ${label}: ${award.recipientName}; run npm run generate:winner-titles.`);
+      else if (!fs.existsSync(path.join(root, "public", nameImage.src))) errors.push(`Name image file not found for ${label}: ${nameImage.src}`);
+      if (award.recipientCredit !== "director" && !award.directorName) errors.push(`Award to a person requires the film's director in ${label}`);
+    }
     if (award.certificateId !== undefined) {
       if (!award.certificateId) errors.push(`Empty certificate ID in ${label}`);
       if (certificateIds.has(award.certificateId)) errors.push(`Duplicate certificate ID: ${award.certificateId}`);
@@ -259,14 +266,16 @@ for (const cycle of winners) {
     }
     await checkStill(award.still, label);
   }
-  if (cycle.openingScreening) {
-    const opening = cycle.openingScreening;
-    const label = `${cycle.cycleId} opening screening`;
-    if (!opening.filmTitle || !opening.directorName) errors.push(`Incomplete opening screening record in ${label}`);
-    const titleImage = winnerTitleImages[`${cycle.cycleId}:${opening.filmTitle}`];
+  const screenings = [
+    ...(cycle.openingScreening ? [{ film: cycle.openingScreening, label: `${cycle.cycleId} opening screening` }] : []),
+    ...(cycle.specialScreenings || []).map((film) => ({ film, label: `${cycle.cycleId} special screening ${film.filmTitle || ""}` }))
+  ];
+  for (const { film, label } of screenings) {
+    if (!film.filmTitle || !film.directorName) errors.push(`Incomplete screening record in ${label}`);
+    const titleImage = winnerTitleImages[`${cycle.cycleId}:${film.filmTitle}`];
     if (!titleImage) errors.push(`Missing title image for ${label}; run npm run generate:winner-titles.`);
     else if (!fs.existsSync(path.join(root, "public", titleImage.src))) errors.push(`Title image file not found for ${label}: ${titleImage.src}`);
-    await checkStill(opening.still, label);
+    await checkStill(film.still, label);
   }
   for (const noAward of cycle.noAwards || []) {
     if (!validCategoryIds.has(noAward.categoryId)) errors.push(`Unknown No Award category: ${noAward.categoryId}`);

@@ -74,6 +74,9 @@ export interface WinnerRecord {
     divisionId?: "short" | "feature" | "documentary-pv";
     // Required for a winner. An Honorable Mention is not given in a category, so it has none.
     categoryId?: string;
+    // The award name as announced and printed for this cycle, when it differs from the category list
+    // (for example 最優秀俳優賞 for best-actor).
+    awardName?: Record<Locale, string>;
     // An Honorable Mention is listed after the winners and is shown as 佳作 / Honorable Mention.
     tier?: "winner" | "honorable-mention";
     filmTitle: string;
@@ -81,7 +84,12 @@ export interface WinnerRecord {
     // (for example “Gioiello” by Mika Kobayashi). Falls back to filmTitle.
     displayTitle?: string;
     recipientName: string;
-    recipientCredit: "director" | "writer";
+    recipientCredit: "director" | "writer" | "actor";
+    // For an award given to a person (director, actor): the name leads, as on the certificate, with the
+    // film title under it.
+    recipientFirst?: boolean;
+    // The film's director, credited under the film title when the award went to someone else.
+    directorName?: string;
     // Present only when the printed certificate carries an ID that the verify page can check.
     certificateId?: string;
     still?: FilmStill;
@@ -90,7 +98,18 @@ export interface WinnerRecord {
   // first, apart from the results.
   openingScreening?: {
     filmTitle: string;
+    // The title line shown on the page, when it says more than the film title.
+    displayTitle?: string;
+    // File name for the title image, when the film title has no Latin letters to make one from.
+    titleSlug?: string;
     directorName: string;
     still?: FilmStill;
   };
+  // Films shown as special screenings at the event. They are not awards; they follow the opening
+  // screening, in the order shown, apart from the results.
+  specialScreenings?: Array<{
+    filmTitle: string;
+    directorName: string;
+    still?: FilmStill;
+  }>;
 }

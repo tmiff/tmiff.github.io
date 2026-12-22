@@ -83,5 +83,116 @@
         "rightsStatus": "approved"
       }
     }
+  },
+  {
+    "cycleId": "2026-12",
+    "publishedAt": "2026-12-19",
+    "localeTitles": {
+      "en": "December 2026 Award Results",
+      "ja": "2026年12月 受賞結果"
+    },
+    "awards": [
+      {
+        "divisionId": "short",
+        "categoryId": "best-short-film",
+        "tier": "winner",
+        "filmTitle": "Dear Hero",
+        "still": {
+          "src": "/images/winners/2026-12/dear-hero-poster.jpg",
+          "width": 510,
+          "height": 720,
+          "alt": {
+            "en": "Poster for Dear Hero",
+            "ja": "『Dear Hero』のポスター"
+          },
+          "source": "Festival office file IMG_1989.PNG",
+          "rightsStatus": "pending-confirmation"
+        },
+        "recipientName": "Kohsuke Takai",
+        "recipientCredit": "director"
+      },
+      {
+        "divisionId": "short",
+        "categoryId": "best-director",
+        "tier": "winner",
+        "filmTitle": "Dear Hero",
+        "recipientName": "Kohsuke Takai",
+        "recipientCredit": "director",
+        "recipientFirst": true
+      },
+      {
+        "divisionId": "short",
+        "categoryId": "best-actor",
+        "awardName": {
+          "en": "Best Actor",
+          "ja": "最優秀俳優賞"
+        },
+        "tier": "winner",
+        "filmTitle": "Dear Hero",
+        "recipientName": "Kota Yokoyama",
+        "recipientCredit": "actor",
+        "recipientFirst": true,
+        "directorName": "Kohsuke Takai"
+      },
+      {
+        "divisionId": "feature",
+        "categoryId": "best-actress",
+        "tier": "winner",
+        "filmTitle": "My boyfriend, a mannequin",
+        "recipientName": "Anastasiya Panova",
+        "recipientCredit": "actor",
+        "recipientFirst": true,
+        "directorName": "Dmitry Nikolenko"
+      }
+    ],
+    "openingScreening": {
+      "filmTitle": "堪忍愚3",
+      "displayTitle": "堪忍愚3 (CUNNING3)",
+      "titleSlug": "cunning3",
+      "directorName": "William Sinclair",
+      "still": {
+        "src": "/images/winners/2026-12/cunning3-poster.jpg",
+        "width": 509,
+        "height": 720,
+        "alt": {
+          "en": "Poster for CUNNING3",
+          "ja": "『堪忍愚3』のポスター"
+        },
+        "source": "Supplied file Poster_1.png",
+        "rightsStatus": "pending-confirmation"
+      }
+    },
+    "specialScreenings": [
+      {
+        "filmTitle": "On Silent",
+        "directorName": "Gabriele Paoli",
+        "still": {
+          "src": "/images/winners/2026-12/on-silent-poster.jpg",
+          "width": 497,
+          "height": 720,
+          "alt": {
+            "en": "Poster for On Silent",
+            "ja": "『On Silent』のポスター"
+          },
+          "source": "Supplied file On Silent Official Poster.jpg, cropped inside its pale border",
+          "rightsStatus": "pending-confirmation"
+        }
+      },
+      {
+        "filmTitle": "Ti leggo il futuro",
+        "directorName": "Enzo Bossio",
+        "still": {
+          "src": "/images/winners/2026-12/ti-leggo-il-futuro-poster.jpg",
+          "width": 480,
+          "height": 720,
+          "alt": {
+            "en": "Poster for Ti leggo il futuro",
+            "ja": "『Ti leggo il futuro』のポスター"
+          },
+          "source": "Supplied file Ti leggo il futuro Official Poster.jpg",
+          "rightsStatus": "pending-confirmation"
+        }
+      }
+    ]
   }
 ]
