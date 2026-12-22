@@ -13,7 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const slot = getImageSlot("home-hero");
 const generated = slot.rightsStatus !== "pending-generation";
-const dateLabel = locale === "ja" ? "第2回：応募締切 12月11日／<wbr>開催 12月19日（土）" : "2nd edition:<wbr> submissions close December 11 /<wbr> event on Saturday, December 19";
+const dateLabel = locale === "ja" ? "第3回：応募締切 1月10日／<wbr>開催 1月16日（土）" : "3rd edition:<wbr> submissions close January 10 /<wbr> event on Saturday, January 16";
 const hasSubmitUrl = Boolean(siteConfig.filmFreewayUrl);
 const submissionsOpen = siteConfig.releasePhase === "submissions-open" && hasSubmitUrl;
 const display = slot.display;

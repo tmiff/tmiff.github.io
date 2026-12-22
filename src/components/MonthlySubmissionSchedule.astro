@@ -10,7 +10,7 @@ const cycle = getSubmissionCycle(locale);
 const icons = [CalendarPlus, Flag, BellRing, Trophy];
 ---
 
-<ol class="submission-cycle" aria-label={locale === "ja" ? "第2回の応募・発表日程" : "2nd edition submission and announcement schedule"}>
+<ol class="submission-cycle" aria-label={locale === "ja" ? "第3回の応募・発表日程" : "3rd edition submission and announcement schedule"}>
   {cycle.map((item, index) => {
     const Icon = icons[index];
     return (

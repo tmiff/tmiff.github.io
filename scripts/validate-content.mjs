@@ -68,13 +68,13 @@ if (schedule.maxFinalistsPerDivision !== 5) errors.push("Maximum finalists per d
 if (schedule.timezone !== "Asia/Tokyo") errors.push("Operational timezone must be Asia/Tokyo.");
 if (schedule.deadlineTimeAuthority !== "FilmFreeway") errors.push("Deadline times must defer to FilmFreeway.");
 const expectedSubmissionCycle = [
-  { id: "opening", date: "2026-11-16" },
-  { id: "submission-deadline", date: "2026-12-11" },
-  { id: "nomination-notification", date: "2026-12-14" },
-  { id: "award-results", date: "2026-12-19" }
+  { id: "opening", date: "2026-12-21" },
+  { id: "submission-deadline", date: "2027-01-10" },
+  { id: "nomination-notification", date: "2027-01-13" },
+  { id: "award-results", date: "2027-01-16" }
 ];
 if (JSON.stringify(schedule.submissionCycle) !== JSON.stringify(expectedSubmissionCycle)) {
-  errors.push("Public submission cycle differs from the approved 2nd edition schedule.");
+  errors.push("Public submission cycle differs from the approved 3rd edition schedule.");
 }
 if (JSON.stringify(awards.divisions.map((item) => item.id)) !== JSON.stringify(["short", "feature", "documentary-pv"])) errors.push("Award divisions must be short, feature and documentary-pv in that order.");
 if (awards.categories.length !== 12) errors.push("There must be exactly twelve configured award categories.");
@@ -84,22 +84,23 @@ if (JSON.stringify(actualMilestones) !== JSON.stringify(expectedMilestones)) err
 const expectedAwardIds = ["best-feature-film", "best-short-film", "best-documentary", "best-director", "best-cinematography", "best-producer", "best-writer", "best-actor", "best-actress", "best-supporting-actor", "best-supporting-actress", "best-promotional-video"];
 if (JSON.stringify(awards.categories.map((item) => item.id)) !== JSON.stringify(expectedAwardIds)) errors.push("Award category IDs or ordering differ from the approved contract.");
 const expectedFeeRows = new Map([
-  ["best-feature-film", [39, 29, 45, 35]],
-  ["best-short-film", [29, 19, 35, 25]],
-  ["best-documentary", [39, 29, 45, 35]],
-  ["best-director", [19, 9, 25, 15]],
-  ["best-cinematography", [19, 9, 25, 15]],
-  ["best-producer", [19, 9, 25, 15]],
-  ["best-writer", [19, 9, 25, 15]],
-  ["best-actor", [19, 9, 25, 15]],
-  ["best-actress", [19, 9, 25, 15]],
-  ["best-supporting-actor", [19, 9, 25, 15]],
-  ["best-supporting-actress", [19, 9, 25, 15]],
-  ["all-categories", [150, 80, 200, 130]]
+  ["best-feature-film", [45, 35]],
+  ["best-short-film", [35, 25]],
+  ["best-documentary", [45, 35]],
+  ["best-promotional-video", [45, 35]],
+  ["best-director", [25, 15]],
+  ["best-cinematography", [25, 15]],
+  ["best-producer", [25, 15]],
+  ["best-writer", [25, 15]],
+  ["best-actor", [25, 15]],
+  ["best-actress", [25, 15]],
+  ["best-supporting-actor", [25, 15]],
+  ["best-supporting-actress", [25, 15]],
+  ["all-categories", [200, 130]]
 ]);
 if (submissionFees.currency !== "USD") errors.push("Submission fee currency must be USD.");
 if (!submissionFees.source || !submissionFees.verifiedAt) errors.push("Submission fee source record is incomplete.");
-if (submissionFees.categories.length !== expectedFeeRows.size) errors.push("Submission fee table must contain twelve categories.");
+if (submissionFees.categories.length !== expectedFeeRows.size) errors.push("Submission fee table must contain thirteen categories.");
 if (JSON.stringify(submissionFees.categories.map((item) => item.id)) !== JSON.stringify([...expectedFeeRows.keys()])) {
   errors.push("Submission fee category IDs or ordering differ from the FilmFreeway record.");
 }
@@ -109,7 +110,7 @@ for (const category of submissionFees.categories) {
     errors.push(`Unexpected submission fee category: ${category.id}`);
     continue;
   }
-  const actual = [category.regular.standard, category.regular.gold, category.final.standard, category.final.gold];
+  const actual = [category.regular.standard, category.regular.gold];
   if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push(`Submission fees differ from the verified FilmFreeway record: ${category.id}`);
   if (!String(category.en || "").trim() || !String(category.ja || "").trim()) errors.push(`Submission fee category label is incomplete: ${category.id}`);
 }
@@ -137,12 +138,12 @@ for (const award of awards.categories) {
   }
 }
 
-requireTokens(section(en.submit, "deadlines"), ["January\u00a016"], "en.submit.deadlines");
-requireTokens(section(ja.submit, "deadlines"), ["1月16日"], "ja.submit.deadlines");
+requireTokens(section(en.submit, "deadlines"), ["December 21", "January 10", "January 13", "January 16", "FilmFreeway"], "en.submit.deadlines");
+requireTokens(section(ja.submit, "deadlines"), ["12月21日", "1月10日", "1月13日", "1月16日", "FilmFreeway"], "ja.submit.deadlines");
 requireTokens(section(en.rules, "duration"), ["30:00", "30:01"], "en.rules.duration");
 requireTokens(section(ja.rules, "duration"), ["30分00秒", "30分01秒"], "ja.rules.duration");
-requireTokens(section(en.home, "monthly-cycle"), ["November 16", "December 11", "December 14", "December 19"], "en.home.monthly-cycle");
-requireTokens(section(ja.home, "monthly-cycle"), ["11月16日", "12月11日", "12月14日", "12月19日"], "ja.home.monthly-cycle");
+requireTokens(section(en.home, "monthly-cycle"), ["December 21", "January 10", "January 13", "January 16"], "en.home.monthly-cycle");
+requireTokens(section(ja.home, "monthly-cycle"), ["12月21日", "1月10日", "1月13日", "1月16日"], "ja.home.monthly-cycle");
 requireTokens(section(en.faq, "result"), ["in-person event", "FilmFreeway"], "en.faq.result");
 requireTokens(section(ja.faq, "result"), ["会場開催", "FilmFreeway"], "ja.faq.result");
 forbidPublicTokens(en, ["pre-release", "preview mode", "FilmFreeway CSV", "approval record", "audit record", "private operations system", "not configured", "dual approval", "35:00", "35:01", "35 minutes", "12:00 JST", "zero eligible submissions", "21st of the previous month", "USD 40 per entry", "23:59 JST"], "English public content");

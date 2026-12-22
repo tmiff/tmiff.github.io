@@ -1532,12 +1532,13 @@ body[data-page="home"] .site-header {
 }
 
 .submission-fees__table thead tr:first-child th:not(:first-child),
+.submission-fees__table thead tr:last-child th,
 .submission-fees__table td:not(:first-child) {
   text-align: center;
 }
 
 .submission-fees__table tbody th {
-  width: 35%;
+  width: 46%;
   font-weight: 650;
 }
 
@@ -2670,6 +2671,7 @@ body[data-page="home"] .site-header {
 
   .submission-fees__table tbody th {
     grid-column: 1 / -1;
+    width: 100%;
     padding: 15px;
     border: 0;
     color: var(--white);
