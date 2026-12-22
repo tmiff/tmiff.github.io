@@ -2,10 +2,10 @@
   "timezone": "Asia/Tokyo",
   "deadlineTimeAuthority": "FilmFreeway",
   "submissionCycle": [
-    { "id": "opening", "date": "2026-11-16" },
-    { "id": "submission-deadline", "date": "2026-12-11" },
-    { "id": "nomination-notification", "date": "2026-12-14" },
-    { "id": "award-results", "date": "2026-12-19" }
+    { "id": "opening", "date": "2026-12-21" },
+    { "id": "submission-deadline", "date": "2027-01-10" },
+    { "id": "nomination-notification", "date": "2027-01-13" },
+    { "id": "award-results", "date": "2027-01-16" }
   ],
   "milestones": [
     { "id": "preselection" },

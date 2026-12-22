@@ -39,6 +39,7 @@ const heroLabel = navigationLabels[locale].submit ?? content.eyebrow;
   <div class="container content-sections">
     {content.sections.map((section, index) => {
       if (section.id === "fees") return <SubmissionDetailSection locale={locale} section={section} detail="fees" />;
+      if (section.id === "deadlines") return <SubmissionDetailSection locale={locale} section={section} detail="schedule" />;
       return <SectionBlock section={section} index={index} />;
     })}
   </div>

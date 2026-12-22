@@ -14,7 +14,6 @@ const labels = locale === "ja"
       caption: "カテゴリー別応募料金（米ドル）",
       category: "応募カテゴリー",
       regular: "通常締切",
-      final: "最終締切",
       standard: "通常料金",
       gold: "Gold会員料金"
     }
@@ -22,7 +21,6 @@ const labels = locale === "ja"
       caption: "Submission fees by category in US dollars",
       category: "Submission category",
       regular: "Regular Deadline",
-      final: "Late Deadline",
       standard: "Standard",
       gold: "Gold member"
     };
@@ -45,8 +43,7 @@ if (!individualAwardFee) {
 }
 
 const hasMatchingIndividualFees = individualAwards.length === individualAwardIds.length
-  && individualAwards.every((category) => JSON.stringify(category.regular) === JSON.stringify(individualAwardFee.regular)
-    && JSON.stringify(category.final) === JSON.stringify(individualAwardFee.final));
+  && individualAwards.every((category) => JSON.stringify(category.regular) === JSON.stringify(individualAwardFee.regular));
 
 if (!hasMatchingIndividualFees) {
   throw new Error("Individual award fees cannot be grouped because their category count or prices do not match.");
@@ -56,7 +53,8 @@ const displayedCategories = [
   ...submissionFeeCategories.filter((category) => [
     "best-feature-film",
     "best-short-film",
-    "best-documentary"
+    "best-documentary",
+    "best-promotional-video"
   ].includes(category.id)),
   {
     ...individualAwardFee,
@@ -75,11 +73,8 @@ const displayedCategories = [
       <tr>
         <th scope="col" rowspan="2">{labels.category}</th>
         <th scope="colgroup" colspan="2">{labels.regular}</th>
-        <th scope="colgroup" colspan="2">{labels.final}</th>
       </tr>
       <tr>
-        <th scope="col">{labels.standard}</th>
-        <th scope="col">{labels.gold}</th>
         <th scope="col">{labels.standard}</th>
         <th scope="col">{labels.gold}</th>
       </tr>
@@ -90,8 +85,6 @@ const displayedCategories = [
           <th scope="row">{category[locale]}</th>
           <td data-label={`${labels.regular} / ${labels.standard}`}>{formatter.format(category.regular.standard)}</td>
           <td data-label={`${labels.regular} / ${labels.gold}`}>{formatter.format(category.regular.gold)}</td>
-          <td data-label={`${labels.final} / ${labels.standard}`}>{formatter.format(category.final.standard)}</td>
-          <td data-label={`${labels.final} / ${labels.gold}`}>{formatter.format(category.final.gold)}</td>
         </tr>
       ))}
     </tbody>

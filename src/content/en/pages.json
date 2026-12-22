@@ -3,13 +3,13 @@
     "seoTitle": "Monthly Film Awards in Tokyo",
     "eyebrow": "Monthly independent film awards",
     "title": "Introducing new voices in independent film, every month.",
-    "intro": "Short and feature films are considered against the published eligibility and evaluation criteria before results are announced at the in-person event on Saturday, December 19.",
+    "intro": "Short and feature films are considered against the published eligibility and evaluation criteria before results are announced at the in-person event on Saturday, January 16.",
     "sections": [
       {
         "id": "monthly-cycle",
         "title": "One cycle every month",
         "body": [
-          "Submissions for the 2nd edition<wbr> open on November 16<wbr> and close on December 11.\nNominees are notified<wbr> on December 14,\nand award results<wbr> are announced<wbr> at the in-person event<wbr> on Saturday, December 19."
+          "Submissions for the 3rd edition<wbr> open on December 21<wbr> and close on January 10.\nNominees are notified<wbr> on January 13,\nand award results<wbr> are announced<wbr> at the in-person event<wbr> on Saturday, January 16."
         ],
         "items": [
           "Opening Date",
@@ -136,15 +136,17 @@
         "id": "fees",
         "title": "Fee and refunds",
         "body": [
-          "Submission fees vary by category, deadline, and FilmFreeway Gold membership status. Submission fees are non-refundable except when the event is cancelled by the organizer or due to a natural disaster."
+          "Submission fees vary by category and FilmFreeway Gold membership status. Submission fees are non-refundable except when the event is cancelled by the organizer or due to a natural disaster."
         ],
         "items": []
       },
       {
         "id": "deadlines",
-        "title": "Next edition",
+        "title": "3rd edition schedule",
         "body": [
-          "The next edition is scheduled for January\u00a016."
+          "Submissions for the 3rd edition<wbr> open on December 21<wbr> and close on January 10.",
+          "Nominees are notified<wbr> on January 13,\nand award results<wbr> are announced<wbr> at the in-person event<wbr> on Saturday, January 16.",
+          "The deadline time follows<wbr> the time displayed by FilmFreeway<wbr> on the submission page."
         ],
         "items": []
       }
