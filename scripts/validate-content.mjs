@@ -143,8 +143,8 @@ requireTokens(section(ja.submit, "deadlines"), ["1月10日", "1月16日", "FilmF
 requireTokens(fs.readFileSync(path.join(root, "src/config/submissions.ts"), "utf8"), ["12月21日", "1月10日", "1月13日", "1月16日"], "the Japanese schedule table");
 requireTokens(section(en.rules, "duration"), ["30:00", "30:01"], "en.rules.duration");
 requireTokens(section(ja.rules, "duration"), ["30分00秒", "30分01秒"], "ja.rules.duration");
-requireTokens(section(en.home, "monthly-cycle"), ["December 21", "January 10", "January 13", "January 16"], "en.home.monthly-cycle");
-requireTokens(section(ja.home, "monthly-cycle"), ["12月21日", "1月10日", "1月13日", "1月16日"], "ja.home.monthly-cycle");
+requireTokens(section(en.home, "monthly-cycle"), ["Submit page"], "en.home.monthly-cycle");
+requireTokens(section(ja.home, "monthly-cycle"), ["応募ページ"], "ja.home.monthly-cycle");
 requireTokens(section(en.faq, "result"), ["in-person event", "FilmFreeway"], "en.faq.result");
 requireTokens(section(ja.faq, "result"), ["会場開催", "FilmFreeway"], "ja.faq.result");
 forbidPublicTokens(en, ["pre-release", "preview mode", "FilmFreeway CSV", "approval record", "audit record", "private operations system", "not configured", "dual approval", "35:00", "35:01", "35 minutes", "12:00 JST", "zero eligible submissions", "21st of the previous month", "USD 40 per entry", "23:59 JST"], "English public content");
