@@ -12,6 +12,18 @@
     }
   },
   {
+    "id": "2026-12-second-edition-results",
+    "date": "2026-12-19",
+    "title": {
+      "en": "The award results of the 2nd edition have been announced",
+      "ja": "第2回の受賞結果を発表しました"
+    },
+    "href": {
+      "en": "/winners/2026-12/",
+      "ja": "/ja/winners/2026-12/"
+    }
+  },
+  {
     "id": "2026-11-first-edition-results",
     "date": "2026-11-15",
     "title": {
