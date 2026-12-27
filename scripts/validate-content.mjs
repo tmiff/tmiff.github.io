@@ -139,7 +139,8 @@ for (const award of awards.categories) {
 }
 
 requireTokens(section(en.submit, "deadlines"), ["December 21", "January 10", "January 13", "January 16", "FilmFreeway"], "en.submit.deadlines");
-requireTokens(section(ja.submit, "deadlines"), ["12月21日", "1月10日", "1月13日", "1月16日", "FilmFreeway"], "ja.submit.deadlines");
+requireTokens(section(ja.submit, "deadlines"), ["1月10日", "1月16日", "FilmFreeway"], "ja.submit.deadlines");
+requireTokens(fs.readFileSync(path.join(root, "src/config/submissions.ts"), "utf8"), ["12月21日", "1月10日", "1月13日", "1月16日"], "the Japanese schedule table");
 requireTokens(section(en.rules, "duration"), ["30:00", "30:01"], "en.rules.duration");
 requireTokens(section(ja.rules, "duration"), ["30分00秒", "30分01秒"], "ja.rules.duration");
 requireTokens(section(en.home, "monthly-cycle"), ["December 21", "January 10", "January 13", "January 16"], "en.home.monthly-cycle");
