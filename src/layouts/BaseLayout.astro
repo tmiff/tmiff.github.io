@@ -9,16 +9,20 @@ import type { Locale, PageKey } from "../types";
 
 interface Props {
   locale: Locale;
-  pageKey: PageKey;
+  // A page that is not in pageSlugs leaves this out and gives its own address in each language.
+  pageKey?: PageKey;
+  paths?: Record<Locale, string>;
   title: string;
   description: string;
   noindex?: boolean;
 }
 
-const { locale, pageKey, title, description, noindex = false } = Astro.props;
+const { locale, pageKey, paths, title, description, noindex = false } = Astro.props;
 const fullTitle = `${title} | ${festivalName(locale)}`;
-const canonical = new URL(pagePath(locale, pageKey), Astro.site || "https://example.invalid");
-const alternate = new URL(alternateLocalePath(locale, pageKey), Astro.site || "https://example.invalid");
+const currentPath = paths?.[locale] ?? pagePath(locale, pageKey ?? "home");
+const alternatePath = paths?.[locale === "en" ? "ja" : "en"] ?? alternateLocalePath(locale, pageKey ?? "home");
+const canonical = new URL(currentPath, Astro.site || "https://example.invalid");
+const alternate = new URL(alternatePath, Astro.site || "https://example.invalid");
 ---
 
 <!doctype html>
@@ -38,7 +42,7 @@ const alternate = new URL(alternateLocalePath(locale, pageKey), Astro.site || "h
   </head>
   <body data-page={pageKey}>
     <a class="skip-link" href="#main-content">{locale === "ja" ? "本文へ移動" : "Skip to content"}</a>
-    <SiteHeader locale={locale} pageKey={pageKey} />
+    <SiteHeader locale={locale} pageKey={pageKey} alternatePath={alternatePath} />
     <main id="main-content">
       <slot />
     </main>

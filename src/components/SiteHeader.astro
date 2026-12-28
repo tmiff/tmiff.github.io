@@ -1,15 +1,17 @@
 ---
 import { Globe2, Menu, X } from "lucide-astro";
-import { alternateLocalePath, navigationLabels, pagePath, primaryNavigation } from "../config/paths";
+import { navigationLabels, pagePath, primaryNavigation } from "../config/paths";
 import { festivalName } from "../config/site";
 import type { Locale, PageKey } from "../types";
 
 interface Props {
   locale: Locale;
-  pageKey: PageKey;
+  pageKey?: PageKey;
+  // The same page in the other language.
+  alternatePath: string;
 }
 
-const { locale, pageKey } = Astro.props;
+const { locale, pageKey, alternatePath } = Astro.props;
 const labels = navigationLabels[locale];
 const languageLabel = locale === "ja" ? "English" : "日本語";
 ---
@@ -32,7 +34,7 @@ const languageLabel = locale === "ja" ? "English" : "日本語";
     </nav>
 
     <div class="site-header__actions">
-      <a class="language-link" href={alternateLocalePath(locale, pageKey)}>
+      <a class="language-link" href={alternatePath}>
         <Globe2 size={17} aria-hidden="true" />
         <span>{languageLabel}</span>
       </a>
@@ -60,7 +62,7 @@ const languageLabel = locale === "ja" ? "English" : "日本語";
       ))}
       <a href={pagePath(locale, "faq")}>{labels.faq}</a>
       <a href={pagePath(locale, "contact")}>{labels.contact}</a>
-      <a href={alternateLocalePath(locale, pageKey)}>{languageLabel}</a>
+      <a href={alternatePath}>{languageLabel}</a>
     </div>
   </nav>
 </header>

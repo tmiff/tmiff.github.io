@@ -1,0 +1,13 @@
+---
+import NewsArticlePage from "../../../components/pages/NewsArticlePage.astro";
+import items from "../../../content/news/items.json";
+import type { NewsArticle, NewsItem } from "../../../types";
+
+export function getStaticPaths() {
+  return (items as NewsItem[]).flatMap((item) => (item.article ? [{ params: { slug: item.article.slug }, props: { item } }] : []));
+}
+
+interface Props { item: NewsItem & { article: NewsArticle } }
+const { item } = Astro.props;
+---
+<NewsArticlePage locale="ja" item={item} />
