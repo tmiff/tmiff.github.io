@@ -15,6 +15,7 @@ const awards = readJson("src/config/awards.json");
 const imageSlots = readJson("src/config/image-slots.json");
 const winners = readJson("src/content/winners/records.json");
 const winnerTitleImages = readJson("src/content/winners/title-images.json");
+const news = readJson("src/content/news/items.json");
 
 function section(page, id) {
   return page?.sections?.find((item) => item.id === id);
@@ -289,6 +290,37 @@ for (const cycle of winners) {
     outcomeKeys.add(outcomeKey);
   }
 }
+
+const newsIds = new Set();
+const newsSlugs = new Set();
+for (const item of news) {
+  const requireBoth = (value, label) => {
+    for (const locale of ["en", "ja"]) if (!String(value?.[locale] || "").trim()) errors.push(`Missing ${locale} ${label} in news item ${item.id}`);
+  };
+  if (newsIds.has(item.id)) errors.push(`Duplicate news item: ${item.id}`);
+  newsIds.add(item.id);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date || "")) errors.push(`News date must be YYYY-MM-DD: ${item.id}`);
+  requireBoth(item.title, "title");
+  requireBoth(item.href, "href");
+  if (!item.article) continue;
+  const { slug, title, lead, sections } = item.article;
+  if (!/^[a-z0-9-]+$/.test(slug || "") || newsSlugs.has(slug)) errors.push(`News page address is missing or repeated: ${item.id}`);
+  newsSlugs.add(slug);
+  if (item.href?.en !== `/news/${slug}/` || item.href?.ja !== `/ja/news/${slug}/`) errors.push(`News item must link to its own page: ${item.id}`);
+  requireBoth(title, "page title");
+  requireBoth(lead, "page lead");
+  for (const part of sections) {
+    requireBoth(part.title, `section title (${part.id})`);
+    for (const fact of part.facts) {
+      requireBoth(fact.label, `label (${part.id})`);
+      requireBoth(fact.value, `value (${part.id})`);
+    }
+    requireBoth(part.link?.label, `link label (${part.id})`);
+    if (part.link?.href !== "filmfreeway" && !/^https:\/\//.test(part.link?.href || "")) errors.push(`News link must be "filmfreeway" or an https address: ${item.id} (${part.id})`);
+  }
+}
+const thirdEdition = news.find((item) => item.article?.slug === "third-edition")?.article;
+requireTokens(thirdEdition, ["12月21日", "1月10日（日）", "1月13日", "1月16日（土）", "December 21", "Sunday, January 10", "January 13", "Saturday, January 16"], "the 3rd edition news page");
 
 const forbiddenPageFiles = ["news", "jury", "partners", "press", "history", "event", "venue"];
 for (const page of forbiddenPageFiles) {

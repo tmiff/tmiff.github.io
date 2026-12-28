@@ -844,7 +844,7 @@ body[data-page="home"] .site-header {
   width: 18px;
   height: 20px;
   margin-top: -10px;
-  background: var(--white);
+  background: var(--paper);
 }
 
 .step-card::after {

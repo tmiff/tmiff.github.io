@@ -1,14 +1,7 @@
 ---
 import { ArrowRight, ArrowUpRight } from "lucide-astro";
 import items from "../content/news/items.json";
-import type { Locale } from "../types";
-
-interface NewsItem {
-  id: string;
-  date: string;
-  title: Record<Locale, string>;
-  href: Record<Locale, string>;
-}
+import type { Locale, NewsItem } from "../types";
 
 interface Props {
   locale: Locale;
@@ -16,7 +9,10 @@ interface Props {
 
 const { locale } = Astro.props;
 // Newest first. Entries with the same date keep the order they have in items.json.
-const news = [...(items as NewsItem[])].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+const news = [...(items as NewsItem[])].sort((a, b) => b.date.localeCompare(a.date));
+// The box is as tall as this many items. Older ones are reached by scrolling inside it.
+const visibleItems = 5;
+const scrolls = news.length > visibleItems;
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 const newTab = locale === "ja" ? "（新しいタブで開きます）" : " (opens in a new tab)";
 ---
@@ -25,32 +21,51 @@ const newTab = locale === "ja" ? "（新しいタブで開きます）" : " (ope
   <section class="band home-news" aria-labelledby="news-title" data-reveal>
     <div class="container home-news__inner">
       <h2 id="news-title" class="home-news__heading" lang="en">NEWS</h2>
-      <ul class="home-news__list">
-        {news.map((item) => {
-          const href = item.href[locale];
-          const external = isExternal(href);
-          return (
-            <li>
-              <a
-                class="home-news__link"
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "external noopener noreferrer" : undefined}
-              >
-                <time datetime={item.date}>{item.date.replaceAll("-", ".")}</time>
-                <span class="home-news__title">
-                  {item.title[locale]}
-                  {external && <span class="visually-hidden">{newTab}</span>}
-                </span>
-                {external ? <ArrowUpRight size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div class:list={["home-news__box", scrolls && "home-news__box--scroll"]}>
+        <ul class="home-news__list" data-news-visible={scrolls ? visibleItems : undefined}>
+          {news.map((item) => {
+            const href = item.href[locale];
+            const external = isExternal(href);
+            return (
+              <li>
+                <a
+                  class="home-news__link"
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "external noopener noreferrer" : undefined}
+                >
+                  <time datetime={item.date}>{item.date.replaceAll("-", ".")}</time>
+                  <span class="home-news__title">
+                    {item.title[locale]}
+                    {external && <span class="visually-hidden">{newTab}</span>}
+                  </span>
+                  {external ? <ArrowUpRight size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      {scrolls && <p class="home-news__hint">{locale === "ja" ? "枠の中をスクロールすると、過去のお知らせを見られます。" : "Scroll inside the list to see earlier news."}</p>}
     </div>
   </section>
 )}
+
+<script>
+  // Items differ in height where a title wraps, so the height of the box is measured from the items it shows.
+  const list = document.querySelector<HTMLElement>("[data-news-visible]");
+  if (list) {
+    const rows = [...list.children];
+    const visible = Number(list.dataset.newsVisible);
+    const fit = () => {
+      const height = rows[visible].getBoundingClientRect().top - rows[0].getBoundingClientRect().top;
+      // The box has its own lower line in place of the one under the last visible item.
+      list.style.maxHeight = `${height - 1}px`;
+    };
+    const observer = new ResizeObserver(fit);
+    rows.slice(0, visible).forEach((row) => observer.observe(row));
+  }
+</script>
 
 <style>
   /* One centered bar, 61.8% of the page container, with a small label above its left end. */
@@ -78,15 +93,68 @@ const newTab = locale === "ja" ? "（新しいタブで開きます）" : " (ope
     }
   }
 
+  .home-news__box {
+    border-top: 1px solid var(--line);
+  }
+
   .home-news__list {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--line);
   }
 
   .home-news__list li {
     border-bottom: 1px solid var(--line);
+  }
+
+  /* The height here only holds until the script has measured the items. */
+  .home-news__box--scroll {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* The box cuts off anything outside it, so the focus outline is drawn inside each link, and 6px of
+     room on the left keeps it clear of the text. */
+  .home-news__box--scroll .home-news__list {
+    max-height: 350px;
+    margin-left: -6px;
+    padding: 0 var(--space-phi-2) 0 6px;
+    overflow-y: auto;
+  }
+
+  .home-news__box--scroll li:last-child {
+    border-bottom: 0;
+  }
+
+  .home-news__box--scroll .home-news__link {
+    margin-left: -6px;
+    padding-left: 6px;
+  }
+
+  .home-news__box--scroll .home-news__link:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* Keeps the scroll bar in view on systems that hide it until the list moves. */
+  .home-news__box--scroll .home-news__list::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .home-news__box--scroll .home-news__list::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: #8c877c;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .home-news__box--scroll .home-news__list {
+      scrollbar-width: thin;
+      scrollbar-color: #8c877c transparent;
+    }
+  }
+
+  .home-news__hint {
+    margin: var(--space-phi-2) 0 0;
+    color: var(--muted);
+    font-size: var(--text-eyebrow);
   }
 
   .home-news__link {

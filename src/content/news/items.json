@@ -1,14 +1,119 @@
 [
   {
-    "id": "2026-12-third-edition-submissions",
+    "id": "2026-12-third-edition",
     "date": "2026-12-21",
     "title": {
-      "en": "3rd edition submissions are open on FilmFreeway until January 10",
-      "ja": "第3回の作品募集を FilmFreeway で受け付けています（応募締切：1月10日）"
+      "en": "3rd edition: film submissions and event registration are open",
+      "ja": "第3回TMIFFの作品募集と来場申込を受け付けています"
     },
     "href": {
-      "en": "https://filmfreeway.com/TheMonthlyInternationalFiilmFestival",
-      "ja": "https://filmfreeway.com/TheMonthlyInternationalFiilmFestival"
+      "en": "/news/third-edition/",
+      "ja": "/ja/news/third-edition/"
+    },
+    "article": {
+      "slug": "third-edition",
+      "title": {
+        "en": "TMIFF 3rd edition:\nfilm submissions<wbr> and event registration",
+        "ja": "第3回TMIFF \n作品募集と<wbr>来場申込の<wbr>ご案内"
+      },
+      "lead": {
+        "en": "The 3rd edition of TMIFF<wbr> will be held in Tokyo<wbr> on Saturday, January 16.\nFilm submissions<wbr> and event registration<wbr> are now open.",
+        "ja": "第3回TMIFFを、<wbr>1月16日（土）に<wbr>東京で開催します。\n現在、作品の応募と、<wbr>会場への来場申込を<wbr>受け付けています。"
+      },
+      "sections": [
+        {
+          "id": "submissions",
+          "title": {
+            "en": "Film submissions",
+            "ja": "作品募集"
+          },
+          "facts": [
+            {
+              "label": {
+                "en": "Period",
+                "ja": "応募期間"
+              },
+              "value": {
+                "en": "December 21<wbr> – Sunday, January 10",
+                "ja": "12月21日〜<wbr>1月10日（日）"
+              }
+            },
+            {
+              "label": {
+                "en": "Notification",
+                "ja": "通知"
+              },
+              "value": {
+                "en": "Nominees will be notified<wbr> on January 13.",
+                "ja": "ノミネートは<wbr>1月13日に通知します"
+              }
+            },
+            {
+              "label": {
+                "en": "Deadline time",
+                "ja": "締切時刻"
+              },
+              "value": {
+                "en": "Please check the FilmFreeway<wbr> submission page.",
+                "ja": "FilmFreewayの<wbr>応募ページで<wbr>ご確認ください"
+              }
+            }
+          ],
+          "link": {
+            "href": "filmfreeway",
+            "label": {
+              "en": "Submit on FilmFreeway",
+              "ja": "FilmFreewayで応募する"
+            }
+          }
+        },
+        {
+          "id": "registration",
+          "title": {
+            "en": "Event registration",
+            "ja": "来場申込"
+          },
+          "facts": [
+            {
+              "label": {
+                "en": "Date",
+                "ja": "開催日"
+              },
+              "value": {
+                "en": "Saturday, January 16",
+                "ja": "1月16日（土）"
+              }
+            },
+            {
+              "label": {
+                "en": "Time",
+                "ja": "時間"
+              },
+              "value": {
+                "en": "Doors open 15:00–15:30\nStart 15:30\nScheduled end 18:00",
+                "ja": "開場 15:00〜15:30\n開演 15:30\n終了予定 18:00"
+              }
+            },
+            {
+              "label": {
+                "en": "Venue",
+                "ja": "会場"
+              },
+              "value": {
+                "en": "SIM STUDIO<wbr> Odaiba plus+ E STUDIO\n3F Marusada Ariake Bldg.,<wbr> 2-14-4 Shinonome,<wbr> Koto-ku,<wbr> Tokyo 135-0062, Japan",
+                "ja": "SIM STUDIO<wbr> お台場plus+ E STUDIO\n〒135-0062<wbr> 東京都江東区<wbr>東雲2-14-4<wbr> マルサダ有明ビル3F"
+              }
+            }
+          ],
+          "link": {
+            "href": "https://forms.gle/oCjjmGPwo5M7x4jT7",
+            "label": {
+              "en": "Register to attend",
+              "ja": "来場を申し込む"
+            }
+          }
+        }
+      ]
     }
   },
   {
@@ -21,6 +126,18 @@
     "href": {
       "en": "/winners/2026-12/",
       "ja": "/ja/winners/2026-12/"
+    }
+  },
+  {
+    "id": "2026-11-first-edition-press-release",
+    "date": "2026-11-30",
+    "title": {
+      "en": "Press release on the 1st edition published on PR TIMES (in Japanese)",
+      "ja": "第1回上映会・授賞式のプレスリリースをPR TIMESで公開しました"
+    },
+    "href": {
+      "en": "https://prtimes.jp/main/html/rd/p/000000010.000163148.html",
+      "ja": "https://prtimes.jp/main/html/rd/p/000000010.000163148.html"
     }
   },
   {

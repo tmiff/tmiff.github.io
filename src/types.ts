@@ -113,3 +113,26 @@ export interface WinnerRecord {
     still?: FilmStill;
   }>;
 }
+
+// The page behind a News item. Texts may use the marks described in config/text.ts.
+export interface NewsArticle {
+  slug: string;
+  title: Record<Locale, string>;
+  lead: Record<Locale, string>;
+  sections: Array<{
+    id: string;
+    title: Record<Locale, string>;
+    facts: Array<{ label: Record<Locale, string>; value: Record<Locale, string> }>;
+    // "filmfreeway" stands for the FilmFreeway submission page set in config/site.json.
+    link: { href: string; label: Record<Locale, string> };
+  }>;
+}
+
+export interface NewsItem {
+  id: string;
+  date: string;
+  title: Record<Locale, string>;
+  href: Record<Locale, string>;
+  // Present when the item has a page of its own at /news/<slug>/ and /ja/news/<slug>/.
+  article?: NewsArticle;
+}
