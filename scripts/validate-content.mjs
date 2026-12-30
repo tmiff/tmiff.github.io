@@ -70,9 +70,9 @@ if (schedule.timezone !== "Asia/Tokyo") errors.push("Operational timezone must b
 if (schedule.deadlineTimeAuthority !== "FilmFreeway") errors.push("Deadline times must defer to FilmFreeway.");
 const expectedSubmissionCycle = [
   { id: "opening", date: "2026-12-21" },
-  { id: "submission-deadline", date: "2027-01-10" },
-  { id: "nomination-notification", date: "2027-01-13" },
-  { id: "award-results", date: "2027-01-16" }
+  { id: "submission-deadline", date: "2027-01-16" },
+  { id: "nomination-notification", date: "2027-01-21" },
+  { id: "award-results", date: "2027-02-21" }
 ];
 if (JSON.stringify(schedule.submissionCycle) !== JSON.stringify(expectedSubmissionCycle)) {
   errors.push("Public submission cycle differs from the approved 3rd edition schedule.");
@@ -88,7 +88,7 @@ const expectedFeeRows = new Map([
   ["best-feature-film", [45, 35]],
   ["best-short-film", [35, 25]],
   ["best-documentary", [45, 35]],
-  ["best-promotional-video", [45, 35]],
+  ["best-promotional-video", [35, 25]],
   ["best-director", [25, 15]],
   ["best-cinematography", [25, 15]],
   ["best-producer", [25, 15]],
@@ -139,9 +139,9 @@ for (const award of awards.categories) {
   }
 }
 
-requireTokens(section(en.submit, "deadlines"), ["January 10", "January 16", "FilmFreeway"], "en.submit.deadlines");
-requireTokens(section(ja.submit, "deadlines"), ["1月10日", "1月16日", "FilmFreeway"], "ja.submit.deadlines");
-requireTokens(fs.readFileSync(path.join(root, "src/config/submissions.ts"), "utf8"), ["12月21日", "1月10日", "1月13日", "1月16日", "December 21", "January 10", "January 13", "January 16"], "the schedule table");
+requireTokens(section(en.submit, "deadlines"), ["January 16", "February 21", "FilmFreeway"], "en.submit.deadlines");
+requireTokens(section(ja.submit, "deadlines"), ["1月16日", "2月21日", "FilmFreeway"], "ja.submit.deadlines");
+requireTokens(fs.readFileSync(path.join(root, "src/config/submissions.ts"), "utf8"), ["12月21日", "1月16日", "1月21日", "2月21日", "December 21", "January 16", "January 21", "February 21"], "the schedule table");
 requireTokens(section(en.rules, "duration"), ["30:00", "30:01"], "en.rules.duration");
 requireTokens(section(ja.rules, "duration"), ["30分00秒", "30分01秒"], "ja.rules.duration");
 requireTokens(section(en.home, "monthly-cycle"), ["Submit page"], "en.home.monthly-cycle");
@@ -320,7 +320,7 @@ for (const item of news) {
   }
 }
 const thirdEdition = news.find((item) => item.article?.slug === "third-edition")?.article;
-requireTokens(thirdEdition, ["12月21日", "1月10日（日）", "1月13日", "1月16日（土）", "December 21", "Sunday, January 10", "January 13", "Saturday, January 16"], "the 3rd edition news page");
+requireTokens(thirdEdition, ["12月21日", "1月16日（土）", "1月21日", "2月21日（日）", "December 21", "Saturday, January 16", "January 21", "Sunday, February 21"], "the 3rd edition news page");
 
 const forbiddenPageFiles = ["news", "jury", "partners", "press", "history", "event", "venue"];
 for (const page of forbiddenPageFiles) {

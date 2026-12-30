@@ -28,15 +28,15 @@ export const submissionFeeCategories = rawFees.categories as SubmissionFeeCatego
 const cycleLabels: Record<Locale, Record<SubmissionCycleId, { title: string; timing: string }>> = {
   ja: {
     opening: { title: "募集開始", timing: "12月21日" },
-    "submission-deadline": { title: "応募締切", timing: "1月10日" },
-    "nomination-notification": { title: "ノミネート通知", timing: "1月13日" },
-    "award-results": { title: "受賞結果発表", timing: "会場開催日<wbr>（1月16日・土）" }
+    "submission-deadline": { title: "応募締切", timing: "1月16日" },
+    "nomination-notification": { title: "ノミネート通知", timing: "1月21日" },
+    "award-results": { title: "受賞結果発表", timing: "会場開催日<wbr>（2月21日・日）" }
   },
   en: {
     opening: { title: "Opening Date", timing: "December 21" },
-    "submission-deadline": { title: "Submission Deadline", timing: "January 10" },
-    "nomination-notification": { title: "Nomination Notification", timing: "January 13" },
-    "award-results": { title: "Award Results Announcement", timing: "Event day\n(Saturday,<wbr> January 16)" }
+    "submission-deadline": { title: "Submission Deadline", timing: "January 16" },
+    "nomination-notification": { title: "Nomination Notification", timing: "January 21" },
+    "award-results": { title: "Award Results Announcement", timing: "Event day\n(Sunday,<wbr> February 21)" }
   }
 };
 
