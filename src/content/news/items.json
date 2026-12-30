@@ -17,8 +17,8 @@
         "ja": "第3回TMIFF \n作品募集と<wbr>来場申込の<wbr>ご案内"
       },
       "lead": {
-        "en": "The 3rd edition of TMIFF<wbr> will be held in Tokyo<wbr> on Saturday, January 16.\nFilm submissions<wbr> and event registration<wbr> are now open.",
-        "ja": "第3回TMIFFを、<wbr>1月16日（土）に<wbr>東京で開催します。\n現在、作品の応募と、<wbr>会場への来場申込を<wbr>受け付けています。"
+        "en": "The 3rd edition of TMIFF<wbr> will be held in Tokyo<wbr> on Sunday, February 21.\nFilm submissions<wbr> and event registration<wbr> are now open.",
+        "ja": "第3回TMIFFを、<wbr>2月21日（日）に<wbr>東京で開催します。\n現在、作品の応募と、<wbr>会場への来場申込を<wbr>受け付けています。"
       },
       "sections": [
         {
@@ -34,8 +34,8 @@
                 "ja": "応募期間"
               },
               "value": {
-                "en": "December 21<wbr> – Sunday, January 10",
-                "ja": "12月21日〜<wbr>1月10日（日）"
+                "en": "December 21<wbr> – Saturday, January 16",
+                "ja": "12月21日〜<wbr>1月16日（土）"
               }
             },
             {
@@ -44,8 +44,8 @@
                 "ja": "通知"
               },
               "value": {
-                "en": "Nominees will be notified<wbr> on January 13.",
-                "ja": "ノミネートは<wbr>1月13日に通知します"
+                "en": "Nominees will be notified<wbr> on January 21.",
+                "ja": "ノミネートは<wbr>1月21日に通知します"
               }
             },
             {
@@ -80,8 +80,8 @@
                 "ja": "開催日"
               },
               "value": {
-                "en": "Saturday, January 16",
-                "ja": "1月16日（土）"
+                "en": "Sunday, February 21",
+                "ja": "2月21日（日）"
               }
             },
             {

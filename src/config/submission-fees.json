@@ -25,7 +25,7 @@
       "id": "best-promotional-video",
       "en": "Best Promotional Video",
       "ja": "最優秀プロモーション映像賞",
-      "regular": { "standard": 45, "gold": 35 }
+      "regular": { "standard": 35, "gold": 25 }
     },
     {
       "id": "best-director",

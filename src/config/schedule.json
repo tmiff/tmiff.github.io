@@ -3,9 +3,9 @@
   "deadlineTimeAuthority": "FilmFreeway",
   "submissionCycle": [
     { "id": "opening", "date": "2026-12-21" },
-    { "id": "submission-deadline", "date": "2027-01-10" },
-    { "id": "nomination-notification", "date": "2027-01-13" },
-    { "id": "award-results", "date": "2027-01-16" }
+    { "id": "submission-deadline", "date": "2027-01-16" },
+    { "id": "nomination-notification", "date": "2027-01-21" },
+    { "id": "award-results", "date": "2027-02-21" }
   ],
   "milestones": [
     { "id": "preselection" },
